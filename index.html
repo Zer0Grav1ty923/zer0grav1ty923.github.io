@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Powell Jacob Portfolio</title>
+<meta name="description" content="Powell Jacob, mechanical engineering student and NROTC midshipman at CU Boulder. Projects: the WV Gym Gauge people counter and a cardboard solar oven.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Powell Jacob, mechanical engineering at CU Boulder">
+<meta property="og:description" content="Projects: the WV Gym Gauge people counter and a cardboard solar oven.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231b2f57'/%3E%3Ccircle cx='32' cy='32' r='26.5' fill='none' stroke='%23b07d1f' stroke-width='3.5'/%3E%3Ctext x='32' y='40.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='23' fill='%23ffffff'%3EPJ%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap">
+    <a class="brand" href="index.html">Powell Jacob</a>
+    <nav aria-label="Main"><ul>
+      <li><a href="index.html" aria-current="page">About</a></li>
+      <li><a href="projects.html">Projects</a></li>
+      <li><a href="resume.html">Résumé</a></li>
+    </ul></nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap intro">
+    <div>
+      <h1>I'm Powell. I study mechanical engineering at CU Boulder.</h1>
+      <p class="lead">This fall I <span class="scribble">built</span> a people counter for my dorm's gym, from the circuit board to the website, and helped my team turn two cardboard boxes into a solar oven. I'm on a Navy ROTC scholarship and want to fly or work on aircraft after I commission.</p>
+    </div>
+    <div class="headshot ph">
+      <span class="initials" aria-hidden="true">PJ</span>
+      <img src="images/headshot.jpg" alt="Powell Jacob" onerror="this.parentElement.classList.add('missing')">
+    </div>
+  </section>
+
+  <section class="wrap section tight" aria-labelledby="work-h">
+    <h2 id="work-h" style="margin-bottom:1.5rem">Projects</h2>
+    <div class="work">
+      <a class="project gym" href="gym-gauge.html">
+        <div class="shot ph" data-ph="Photo: images/gym-gauge-installed.jpg"><img src="images/gym-gauge-installed.jpg" alt="The Gym Gauge case mounted on top of the gym doorframe" onerror="this.parentElement.classList.add('missing')"></div>
+        <div class="text">
+          <span class="kind">GEEN 1400 final project · solo build</span>
+          <h3>WV Gym Gauge</h3>
+          <p>Counts people walking in and out of the Williams Village gym with a time-of-flight sensor and two infrared beams, then posts the live count to a website so students can check the crowd before they walk over.</p>
+          <span class="open">Read the write-up</span>
+        </div>
+      </a>
+      <a class="project oven" href="solar-oven.html">
+        <div class="shot ph" data-ph="Photo: images/solar-oven.jpg"><img src="images/solar-oven.jpg" alt="Team 3's cardboard solar oven with its glass lid" onerror="this.parentElement.classList.add('missing')"></div>
+        <div class="text">
+          <span class="kind">GEEN 1400 intro project · team of five</span>
+          <h3>Solar Oven</h3>
+          <p>Two nested cardboard boxes, packing-paper insulation and a glass lid. It reached 216&nbsp;°F in the one 37-minute stretch of sun we got.</p>
+          <span class="open">Read the write-up</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap section" aria-labelledby="about-h">
+    <div class="doc">
+      <h2 id="about-h">About</h2>
+      <div class="flow">
+        <p>I grew up in Gresham, Oregon. At Sam Barlow High School I was valedictorian and co-captained the swim and water polo teams, which taught me how to keep a group on a plan after the plan stops working.</p>
+        <p>At CU Boulder I'm a mechanical engineering student and an NROTC midshipman. After I commission in the Navy I want to fly, or do technical work on aircraft. Flight test is the long-term goal.</p>
+        <p>Most of what I know about electronics I learned this semester, some of it the hard way: I fried my first ESP32 with a 5&nbsp;V-to-ground short while testing the Gym Gauge. Outside class I 3D print parts and lifeguard at the CU Boulder Recreation Center.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="field field-navy contact" aria-labelledby="contact-h">
+    <div class="wrap">
+      <div class="flow">
+        <h2 id="contact-h">Contact</h2>
+        <p>Email is the fastest way to reach me.</p>
+      </div>
+      <a class="email" href="mailto:powell.jacob@colorado.edu">powell.jacob@colorado.edu</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap"><span>Powell Jacob, 2026</span><span>University of Colorado Boulder</span></div>
+</footer>
+</body>
+</html>
