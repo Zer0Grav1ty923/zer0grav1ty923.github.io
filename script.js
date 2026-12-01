@@ -31,6 +31,66 @@
     setTimeout(function () { requestAnimationFrame(step); }, 350);
   }
 
+  /* ---------- Gym Gauge: photo repository ---------- */
+  var repo = document.querySelector("[data-repo]");
+  if (repo) setupRepo(repo);
+
+  function setupRepo(root) {
+    var track = root.querySelector("[data-repo-track]");
+    var slides = Array.prototype.slice.call(track.querySelectorAll(".repo-slide"));
+    var count = root.querySelector("[data-repo-count]");
+    var bar = root.querySelector("[data-repo-progress]");
+    var prev = root.querySelector("[data-repo-prev]");
+    var next = root.querySelector("[data-repo-next]");
+    var n = slides.length;
+
+    /* which photos are fully on screen right now */
+    function visible() {
+      var l = track.scrollLeft, r = l + track.clientWidth, first = -1, last = -1;
+      slides.forEach(function (s, i) {
+        var a = s.offsetLeft - track.offsetLeft, b = a + s.offsetWidth;
+        if (a >= l - 2 && b <= r + 2) { if (first < 0) first = i; last = i; }
+      });
+      if (first < 0) { first = last = Math.min(n - 1, Math.round(l / Math.max(1, slides[0].offsetWidth))); }
+      return [first, last];
+    }
+    function update() {
+      var img = slides[0].querySelector("img");
+      root.style.setProperty("--btn-y", (img.offsetHeight / 2) + "px");
+      var v = visible();
+      count.textContent = (v[0] === v[1] ? "Photo " + (v[0] + 1) : "Photos " + (v[0] + 1) + "\u2013" + (v[1] + 1)) + " of " + n;
+      var max = track.scrollWidth - track.clientWidth;
+      bar.style.width = (max > 0 ? (track.clientWidth + track.scrollLeft) / track.scrollWidth * 100 : 100) + "%";
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      /* load the next few before they are needed */
+      for (var k = v[1] + 1; k <= v[1] + 3 && k < n; k++) slides[k].querySelector("img").loading = "eager";
+    }
+    /* move a whole screen of photos at a time, in steps of however many fit across */
+    function page(dir) {
+      var v = visible(), per = Math.max(1, v[1] - v[0] + 1);
+      var target = Math.floor(v[0] / per) * per + dir * per;
+      if (dir < 0 && v[0] % per) target = Math.floor(v[0] / per) * per;
+      target = Math.max(0, Math.min(n - 1, target));
+      var max = track.scrollWidth - track.clientWidth;
+      track.scrollTo({ left: Math.min(max, slides[target].offsetLeft - track.offsetLeft), behavior: reduce ? "auto" : "smooth" });
+    }
+    var raf = null;
+    track.addEventListener("scroll", function () {
+      if (raf) return;
+      raf = requestAnimationFrame(function () { raf = null; update(); });
+    }, { passive: true });
+    prev.addEventListener("click", function () { page(-1); });
+    next.addEventListener("click", function () { page(1); });
+    track.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); page(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); page(-1); }
+    });
+    window.addEventListener("resize", update);
+    slides.forEach(function (s) { s.querySelector("img").addEventListener("load", update); });
+    update();
+  }
+
   function setupTof(root) {
     var grid = root.querySelector(".tof-grid");
     var beams = root.querySelectorAll(".tof-beam");
