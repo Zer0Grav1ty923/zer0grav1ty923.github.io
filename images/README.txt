@@ -1,8 +1,8 @@
 Drop your photos in this folder with these exact names. Each one replaces its colored or gray placeholder automatically.
 
 gym-gauge-case.jpg        Open case with the electronics inside
-gym-gauge-flow.png        Software flow chart from your poster
 gym-gauge-wiring.png      Wiring diagram from your poster
+gym-gauge-flow.png        Software flow chart from your poster
 gym-gauge-poster.jpg      Full presentation poster
 gym-gauge-pcb.png         Altium PCB layout
 gym-gauge-board.jpg       Bare board before soldering
