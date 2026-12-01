@@ -142,7 +142,7 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 .field-warm h2, .field-warm h3, .field-warm b { color: var(--ink); }
 
 /* ---------- home intro ---------- */
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem); }
+.intro { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(3rem, 8vw, 5.5rem) clamp(2.5rem, 6vw, 4rem); }
 .intro h1 { max-width: 19ch; }
 .intro .lead { margin-top: 1.4rem; }
 .headshot {
@@ -154,7 +154,9 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 .headshot.missing img { display: none; }
 
 /* ---------- project blocks ---------- */
-.work { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(1.25rem, 3vw, 2rem); align-items: start; }
+.work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); align-items: stretch; }
+.work .project .text { flex: 1; padding: clamp(1.4rem, 3vw, 2rem); }
+.work .project .open { margin-top: auto; padding-top: .6rem; }
 .project { display: flex; flex-direction: column; border-radius: var(--r-md); overflow: hidden; text-decoration: none; color: #e9efe9; background: var(--pc-deep); }
 .project:hover { color: #ffffff; text-decoration: none; }
 .project.gym { --pc: var(--green); --pc-deep: var(--green-deep); --pc-light: #9fe0bd; }
@@ -173,7 +175,8 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 /* projects page: one wide row per project */
 .rows { display: flex; flex-direction: column; gap: clamp(1.25rem, 3vw, 2rem); }
 .project.wide { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
-.project.wide .shot { aspect-ratio: auto; min-height: 17rem; height: 100%; }
+.project.wide .shot { aspect-ratio: 4 / 3; }
+.project.wide .shot img { position: absolute; inset: 0; }
 .project.wide .text { justify-content: center; padding: clamp(1.25rem, 3.5vw, 2.5rem); }
 
 /* empty photo slots (until real photos are added) */
@@ -217,6 +220,12 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 .frame.photo { aspect-ratio: 4 / 3; }
 .frame.photo img { width: 100%; height: 100%; object-fit: cover; }
 .frame.lined { background: var(--paper); border: 1px solid var(--rule); }
+.frame.poster { aspect-ratio: 3024 / 1872; background: #ffffff; border: 1px solid var(--rule); }
+.frame.poster img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gallery .figure.wide { grid-column: 1 / -1; }
+.gallery .figure.wide .frame.photo { aspect-ratio: 16 / 9; }
+.frame .zoom { position: absolute; inset: 0; display: block; cursor: zoom-in; }
+.frame .zoom img { width: 100%; height: 100%; }
 figcaption { font-size: .97rem; line-height: 1.5; color: var(--muted); }
 figcaption .fig { font: 600 1rem/1 var(--font-head); color: var(--ink); margin-right: .35rem; letter-spacing: .01em; }
 .diagram { overflow-x: auto; padding: clamp(.75rem, 2.5vw, 1.5rem); -webkit-overflow-scrolling: touch; }
@@ -278,6 +287,7 @@ ul.plain li::marker { color: var(--accent); }
 .skills { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .5rem 1.25rem; }
 .skills dt { font: 600 1.02rem/1.65 var(--font-head); color: var(--ink); letter-spacing: .01em; }
 .skills dd { margin: 0; }
+.flow > .skills { margin-top: .8rem; }
 
 .todo-box { border: 2px dashed var(--coral); border-radius: var(--r-md); padding: .9rem 1.1rem; color: #8d2a19; max-width: 62ch; }
 
@@ -335,7 +345,6 @@ ul.plain li::marker { color: var(--accent); }
 /* ---------- responsive ---------- */
 @media (max-width: 860px) {
   .intro, .page-head, .two, .work, .doc, .contact .wrap, .project.wide { grid-template-columns: minmax(0, 1fr); }
-  .project.wide .shot { aspect-ratio: 16 / 10; min-height: 0; }
   .doc > h2 { position: static; }
   .intro .headshot { order: -1; }
   .gauge { justify-self: start; width: min(100%, 20rem); }
@@ -357,3 +366,4 @@ ul.plain li::marker { color: var(--accent); }
 /* Unwritten placeholders stay hidden on the live site.
    To show a note or the role box, write your text and delete the word "todo" from its class. */
 .todo { display: none !important; }
+.two:has(> .todo) { grid-template-columns: minmax(0, 1fr); }

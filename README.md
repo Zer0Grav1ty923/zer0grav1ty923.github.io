@@ -15,13 +15,16 @@ Upload these files into an `images/` folder with these exact names. Each one rep
 
 | File | What it is |
 | --- | --- |
-| `headshot.jpg` | Home page portrait (square, face centered) |
-| `gym-gauge-installed.jpg` | Gym Gauge on the doorframe |
+| `gym-gauge-case.jpg` | Open case with the electronics inside |
 | `gym-gauge-flow.png` | Software flow chart from the poster |
+| `gym-gauge-wiring.png` | Wiring diagram from the poster |
 | `gym-gauge-poster.jpg` | Presentation poster |
-| `gym-gauge-pcb.png` | Altium PCB screenshot or render |
+| `gym-gauge-pcb.png` | Altium PCB layout |
+| `gym-gauge-board.jpg` | Bare board before soldering |
 | `gym-gauge-website.png` | Screenshot of the Gym Gauge website |
 | `solar-oven.jpg` | Finished solar oven |
+| `solar-oven-graph.png` | Temperature graph from testing |
+| `solar-oven-probe.jpg` | Probe reading 216 °F |
 
-## Margin notes and Solar Oven role
-Four handwritten-style margin notes (`gym-gauge.html` ×3, `solar-oven.html` ×1) and the "My part" box in `solar-oven.html` are hidden until written. Replace the bracketed text, then delete the word `todo` from that element's class.
+## Margin notes
+Four handwritten-style margin notes (`gym-gauge.html` ×3, `solar-oven.html` ×1) are hidden until written. Replace the bracketed text, then delete the word `todo` from that element's class.
