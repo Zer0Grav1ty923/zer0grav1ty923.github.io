@@ -405,3 +405,7 @@ ul.plain li::marker { color: var(--accent); }
 }
 .doc .flow > .skills { grid-template-columns: minmax(0, 1fr); row-gap: 0; }
 .doc .flow > .skills dd { margin-bottom: .55rem; }
+.frame.cad { background: #ffffff; }
+.frame.cad img { object-fit: cover; }
+.gallery .figure.wide .frame.cad { aspect-ratio: 5 / 2; }
+.gallery .figure.wide .frame.cad img { object-fit: contain; }

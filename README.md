@@ -21,6 +21,9 @@ Upload these files into an `images/` folder with these exact names. Each one rep
 | `gym-gauge-poster.jpg` | Presentation poster |
 | `gym-gauge-pcb.png` | Altium PCB layout |
 | `gym-gauge-board.jpg` | Bare board before soldering |
+| `gym-gauge-cad-case.jpg` | Case CAD render |
+| `gym-gauge-cad-tof.jpg` | ToF mount CAD render |
+| `gym-gauge-cad-beam.jpg` | Beam-break mount CAD render |
 | `gym-gauge-website.png` | Screenshot of the Gym Gauge website |
 | `solar-oven.jpg` | Finished solar oven |
 | `solar-oven-graph.png` | Temperature graph from testing |
