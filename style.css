@@ -153,6 +153,14 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 .headshot .initials { font: 700 clamp(2.8rem, 6vw, 3.8rem)/1 var(--font-head); color: #ffffff; letter-spacing: .03em; }
 .headshot.missing img { display: none; }
 
+/* hero portrait */
+.intro { grid-template-columns: minmax(0,1.75fr) minmax(0,1fr); align-items: center; }
+.intro .portrait { justify-self: center; width: clamp(13rem, 24vw, 18rem); }
+.intro h1 { max-width: 20ch; }
+.intro .lead { max-width: 52ch; }
+.portrait { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; border-radius: 8px; display: block; }
+@media (max-width: 860px) { .intro { grid-template-columns: minmax(0,1fr); } .intro .portrait { order: -1; justify-self: start; width: min(55%, 13rem); } }
+
 /* ---------- project blocks ---------- */
 .work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2rem); align-items: stretch; }
 .work .project .text { flex: 1; padding: clamp(1.4rem, 3vw, 2rem); }
@@ -220,6 +228,8 @@ p { margin: 0; max-width: 66ch; text-wrap: pretty; }
 .frame.photo { aspect-ratio: 4 / 3; }
 .frame.photo img { width: 100%; height: 100%; object-fit: cover; }
 .frame.lined { background: var(--paper); border: 1px solid var(--rule); }
+.frame.wiring { aspect-ratio: 1260 / 625; background: #ffffff; }
+.frame.wiring img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .frame.poster { aspect-ratio: 3024 / 1872; background: #ffffff; border: 1px solid var(--rule); }
 .frame.poster img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .gallery .figure.wide { grid-column: 1 / -1; }

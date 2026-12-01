@@ -16,8 +16,8 @@ Upload these files into an `images/` folder with these exact names. Each one rep
 | File | What it is |
 | --- | --- |
 | `gym-gauge-case.jpg` | Open case with the electronics inside |
-| `gym-gauge-flow.png` | Software flow chart from the poster |
 | `gym-gauge-wiring.png` | Wiring diagram from the poster |
+| `gym-gauge-flow.png` | Software flow chart from the poster |
 | `gym-gauge-poster.jpg` | Presentation poster |
 | `gym-gauge-pcb.png` | Altium PCB layout |
 | `gym-gauge-board.jpg` | Bare board before soldering |

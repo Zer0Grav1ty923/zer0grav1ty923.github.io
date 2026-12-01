@@ -85,93 +85,8 @@
     </div>
 
     <figure class="figure">
-      <div class="frame lined diagram">
-        <svg viewBox="0 0 920 380" role="img" aria-labelledby="bd-t bd-d">
-          <title id="bd-t">Gym Gauge system block diagram</title>
-          <desc id="bd-d">A LiPo battery and PowerBoost 1000C supply 5 volts to the ESP32-S3 and the beam-break sensors. The ESP32-S3 powers the ToF sensor from its 3.3 volt pin, reads both sensors, and sends the count over Wi-Fi to Firebase, which feeds the Gym Gauge website.</desc>
-          <style>
-            .bd-zone { fill: #f4f6f9; }
-            .bd-pwr { fill: #fbf2e1; stroke: #e6c98f; stroke-width: 1.5; }
-            .bd-sen { fill: #e7f0fb; stroke: #b3d0ee; stroke-width: 1.5; }
-            .bd-cld { fill: #e3f1e9; stroke: #aed8c0; stroke-width: 1.5; }
-            .bd-core { fill: #1b2f57; }
-            .bd-t { fill: #131d33; font: 600 17px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
-            .bd-s { fill: #5a6478; font: 500 14px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
-            .bd-tc { fill: #ffffff; font: 700 19px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
-            .bd-sc { fill: #c9d4ea; font: 500 14px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
-            .bd-zl { fill: #5a6478; font: 600 13px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; letter-spacing: .04em; }
-            .bd-p { stroke: #b07d1f; stroke-width: 2.5; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-            .bd-d { stroke: #2f78c4; stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
-            .bd-w { stroke: #1d7a50; stroke-width: 2.2; fill: none; stroke-dasharray: 2 6; stroke-linecap: round; }
-            .bd-ap { fill: #b07d1f; }
-            .bd-ad { fill: #2f78c4; }
-            .bd-aw { fill: #1d7a50; }
-            .bd-lp { fill: #8a611a; font: 600 12px "JetBrains Mono", Consolas, monospace; }
-            .bd-ld { fill: #2468a8; font: 600 12px "JetBrains Mono", Consolas, monospace; }
-            .bd-lw { fill: #17663f; font: 600 12px "JetBrains Mono", Consolas, monospace; }
-            .bd-pill { fill: #ffffff; }
-            .bd-key { fill: #5a6478; font: 500 13.5px "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif; }
-          </style>
-
-          <rect class="bd-zone" x="10" y="10" width="570" height="340" rx="14"/>
-          <text class="bd-zl" x="34" y="40">ON THE DOORFRAME, INSIDE THE PLA CASE</text>
-
-          <rect class="bd-pwr" x="34" y="66" width="180" height="66" rx="8"/>
-          <text class="bd-t" x="52" y="94">LiPo battery</text>
-          <text class="bd-s" x="52" y="115">3.7 V backup cell</text>
-          <rect class="bd-pwr" x="34" y="168" width="180" height="66" rx="8"/>
-          <text class="bd-t" x="52" y="196">PowerBoost 1000C</text>
-          <text class="bd-s" x="52" y="217">wall power, boost to 5 V</text>
-          <path class="bd-p" d="M124 132 V160"/><path class="bd-ap" d="M118 158 L124 166 L130 158 Z"/>
-
-          <rect class="bd-sen" x="34" y="268" width="180" height="62" rx="8"/>
-          <text class="bd-t" x="52" y="294">Beam-break pair</text>
-          <text class="bd-s" x="52" y="314">beams 6 in apart</text>
-          <path class="bd-p" d="M124 234 V260"/><path class="bd-ap" d="M118 258 L124 266 L130 258 Z"/>
-          <text class="bd-lp" x="134" y="252">5 V</text>
-
-          <rect class="bd-core" x="290" y="150" width="220" height="104" rx="10"/>
-          <text class="bd-tc" x="312" y="186">ESP32-S3</text>
-          <text class="bd-sc" x="312" y="209">custom PCB</text>
-          <text class="bd-sc" x="312" y="229">3 counts + cross-check</text>
-          <path class="bd-p" d="M214 201 H282"/><path class="bd-ap" d="M280 195 L288 201 L280 207 Z"/>
-          <text class="bd-lp" x="234" y="192">5V0</text>
-
-          <rect class="bd-sen" x="290" y="46" width="220" height="66" rx="8"/>
-          <text class="bd-t" x="310" y="74">8×8 ToF sensor</text>
-          <text class="bd-s" x="310" y="95">looks straight down</text>
-          <path class="bd-d" d="M370 112 V142"/><path class="bd-ad" d="M364 140 L370 148 L376 140 Z"/>
-          <text class="bd-ld" x="380" y="138">data</text>
-          <path class="bd-p" d="M470 150 V120"/><path class="bd-ap" d="M464 122 L470 114 L476 122 Z"/>
-          <text class="bd-lp" x="480" y="138">3V3</text>
-
-          <path class="bd-d" d="M214 299 H400 V262"/><path class="bd-ad" d="M394 264 L400 256 L406 264 Z"/>
-          <text class="bd-ld" x="244" y="290">direction signals</text>
-
-          <path class="bd-w" d="M510 202 H652"/><path class="bd-aw" d="M650 196 L658 202 L650 208 Z"/>
-          <rect class="bd-pill" x="556" y="190" width="56" height="24" rx="4"/>
-          <text class="bd-lw" x="584" y="206" text-anchor="middle">Wi-Fi</text>
-
-          <circle class="bd-cld" cx="712" cy="202" r="52"/>
-          <text class="bd-t" x="712" y="200" text-anchor="middle">Firebase</text>
-          <text class="bd-s" x="712" y="220" text-anchor="middle">live count</text>
-          <path class="bd-d" d="M764 202 H786"/><path class="bd-ad" d="M784 196 L792 202 L784 208 Z"/>
-
-          <rect class="bd-cld" x="794" y="150" width="116" height="104" rx="8"/>
-          <text class="bd-t" x="852" y="187" text-anchor="middle">Gym Gauge</text>
-          <text class="bd-s" x="852" y="207" text-anchor="middle">website</text>
-          <text class="bd-s" x="852" y="227" text-anchor="middle">count vs. average</text>
-
-          <path class="bd-p" d="M610 300 H636"/><text class="bd-key" x="644" y="304">power</text>
-          <path class="bd-d" d="M700 300 H726"/><text class="bd-key" x="734" y="304">data</text>
-          <path class="bd-w" d="M784 300 H810"/><text class="bd-key" x="818" y="304">wireless</text>
-          <rect class="bd-pwr" x="610" y="326" width="14" height="14" rx="3"/><text class="bd-key" x="630" y="338">power</text>
-          <rect class="bd-sen" x="680" y="326" width="14" height="14" rx="3"/><text class="bd-key" x="700" y="338">sensor</text>
-          <rect class="bd-core" x="756" y="326" width="14" height="14" rx="3"/><text class="bd-key" x="776" y="338">controller</text>
-          <rect class="bd-cld" x="848" y="326" width="14" height="14" rx="3"/><text class="bd-key" x="868" y="338">cloud</text>
-        </svg>
-      </div>
-      <figcaption><span class="fig">Figure 2.</span>System block diagram. The beam-breaks take power straight from the PowerBoost, not through the ESP32. <span class="swipe">Swipe sideways to see all of it.</span></figcaption>
+      <div class="frame lined wiring ph" data-ph="Drawing: images/gym-gauge-wiring.png"><a class="zoom" href="images/gym-gauge-wiring.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-wiring.png" alt="Wiring diagram: wall power and the LiPo battery feed the PowerBoost 1000C, which powers the ESP32-S3 and both beam-break sensors; the ToF sensor runs off the ESP32's 3V3 pin over I2C" onerror="this.parentElement.classList.add('missing')"></a></div>
+      <figcaption><span class="fig">Figure 2.</span>Wiring diagram. The beam-breaks take 5&nbsp;V straight from the PowerBoost, and the ToF runs off the ESP32's 3V3 pin. Tap to open it full size.</figcaption>
       <!-- EDIT: replace [your note] with your own words, then delete "todo" from the class so it shows -->
       <aside class="mnote todo" style="left:57%;top:26%;--r:3deg">[your note]</aside>
     </figure>
@@ -249,29 +164,25 @@
   <section class="wrap section rule-top" aria-labelledby="photos-h">
     <h2 id="photos-h" style="margin-bottom:1.75rem">Photos and drawings</h2>
     <div class="gallery">
-      <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Drawing: images/gym-gauge-flow.png"><a class="zoom" href="images/gym-gauge-flow.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-flow.png" alt="Software flow chart for the Gym Gauge firmware: startup, the two sensor loops, and the check that sends the count to Firebase" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain"></a></div>
-        <figcaption><span class="fig">Figure 4.</span>Software flow chart from the poster.</figcaption>
-      </figure>
-      <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Drawing: images/gym-gauge-wiring.png"><a class="zoom" href="images/gym-gauge-wiring.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-wiring.png" alt="Wiring diagram: wall power and the LiPo battery feed the PowerBoost 1000C, which powers the ESP32-S3 and both beam-break sensors; the ToF sensor runs off the ESP32's 3V3 pin over I2C" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
-        <figcaption><span class="fig">Figure 5.</span>Wiring diagram from the poster.</figcaption>
-      </figure>
       <figure class="figure wide">
         <div class="frame poster ph" data-ph="Photo: images/gym-gauge-poster.jpg"><a class="zoom" href="images/gym-gauge-poster.jpg" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-poster.jpg" alt="The WV Gym Gauge expo poster" onerror="this.parentElement.classList.add('missing')"></a></div>
-        <figcaption><span class="fig">Figure 6.</span>Our expo poster.</figcaption>
+        <figcaption><span class="fig">Figure 4.</span>Our expo poster.</figcaption>
       </figure>
       <figure class="figure">
         <div class="frame photo lined ph" data-ph="Screenshot: images/gym-gauge-pcb.png"><a class="zoom" href="images/gym-gauge-pcb.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-pcb.png" alt="Custom PCB layout in Altium Designer, with headers for the ESP32-S3, the sensor connectors and the PowerBoost" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
-        <figcaption><span class="fig">Figure 7.</span>The custom PCB layout in Altium.</figcaption>
+        <figcaption><span class="fig">Figure 5.</span>The custom PCB layout in Altium.</figcaption>
       </figure>
       <figure class="figure">
         <div class="frame photo ph" data-ph="Photo: images/gym-gauge-board.jpg"><img src="images/gym-gauge-board.jpg" alt="The bare custom circuit board held up before soldering" onerror="this.parentElement.classList.add('missing')" style="object-position:50% 30%"></div>
-        <figcaption><span class="fig">Figure 8.</span>The same board in real life, before any parts were soldered on.</figcaption>
+        <figcaption><span class="fig">Figure 6.</span>The same board in real life, before any parts were soldered on.</figcaption>
       </figure>
-      <figure class="figure wide">
-        <div class="frame photo lined ph" data-ph="Screenshot: images/gym-gauge-website.png"><img src="images/gym-gauge-website.png" alt="The Gym Gauge website: a current count of 23 next to a bar comparing it with the average of 28" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:1rem"></div>
-        <figcaption><span class="fig">Figure 9.</span>The Gym Gauge website, showing the live count next to the average for that time.</figcaption>
+      <figure class="figure">
+        <div class="frame photo lined ph" data-ph="Drawing: images/gym-gauge-flow.png"><a class="zoom" href="images/gym-gauge-flow.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-flow.png" alt="Software flow chart for the Gym Gauge firmware: startup, the two sensor loops, and the check that sends the count to Firebase" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
+        <figcaption><span class="fig">Figure 7.</span>Software flow chart from the poster.</figcaption>
+      </figure>
+      <figure class="figure">
+        <div class="frame photo lined ph" data-ph="Screenshot: images/gym-gauge-website.png"><img src="images/gym-gauge-website.png" alt="The Gym Gauge website: a current count of 23 next to a bar comparing it with the average of 28" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></div>
+        <figcaption><span class="fig">Figure 8.</span>The Gym Gauge website, showing the live count next to the average for that time.</figcaption>
       </figure>
     </div>
   </section>
