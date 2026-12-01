@@ -56,7 +56,8 @@
         Math.round(a[1] + (b[1] - a[1]) * f) + "," + Math.round(a[2] + (b[2] - a[2]) * f) + ")";
     }
     var beamRows = [3.5, 4.5];          /* the two beams sit either side of the door line */
-    var people = [{ x: 3.1 }, { x: 4.6 }];
+    var people = [{ x: 3.1 }, { x: 4.6, missBeams: true }];
+    var note = root.querySelector("[data-tof-note]");
 
     function render(progress) {
       var t = progress * people.length;
@@ -70,16 +71,27 @@
           cells[r * 8 + col].style.backgroundColor = color(Math.exp(-(dx * dx + dy * dy) / 2) * 1.05);
         }
       }
-      beams.forEach(function (b, idx) { b.classList.toggle("hit", Math.abs(y - beamRows[idx]) < 0.75); });
+      /* person 2 slips past the beams (the beams miss them), so only the ToF sees them */
+      var missed = people[k].missBeams;
+      beams.forEach(function (b, idx) { b.classList.toggle("hit", !missed && Math.abs(y - beamRows[idx]) < 0.75); });
       /* a person counts once they have cleared both beams */
-      var n = String(Math.min(people.length, k + (y > 5.2 ? 1 : 0)));
-      outs.tof.textContent = n;
-      outs.beam.textContent = n;
-      outs.official.textContent = n;
+      var through = y > 5.2;
+      var tofN = k + (through ? 1 : 0);
+      var beamN = Math.min(1, tofN);
+      outs.tof.textContent = String(tofN);
+      outs.beam.textContent = String(beamN);
+      outs.official.textContent = String(tofN);
+      root.classList.toggle("disagree", tofN !== beamN);
+      if (note) {
+        note.textContent = tofN === 0 ? "Waiting for someone to walk in."
+          : tofN === 1 ? "Person 1: both sensors count them."
+          : "Person 2: the beams missed them. The counts disagree, so the official count follows the ToF.";
+      }
     }
 
     if (reduce) {
       render(0.3);
+      if (note) note.textContent = "Person 1 walking through both beams.";
       var hint = root.querySelector("[data-tof-hint]");
       if (hint) hint.textContent = "Still frame";
       return;
@@ -90,8 +102,16 @@
       ticking = false;
       var rect = root.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
-      var p = (vh - rect.top) / (vh + rect.height);   /* 0 entering at the bottom, 1 leaving at the top */
-      p = (p - 0.18) / 0.64;                           /* people cross while the card is in view */
+      var top = 72;                                   /* just under the sticky header */
+      var start = vh - rect.height * 0.92;            /* nearly all of the card is on screen */
+      var end = Math.max(top, (vh - rect.height) * 0.3);
+      var p;
+      if (start - end > 80) {
+        p = (start - rect.top) / (start - end);       /* both people finish while the whole card is visible */
+      } else {
+        p = (vh - rect.top) / (vh + rect.height);     /* card taller than the screen: use the whole pass */
+        p = (p - 0.18) / 0.64;
+      }
       render(Math.max(0, Math.min(0.999, p)));
     }
     window.addEventListener("scroll", function () {

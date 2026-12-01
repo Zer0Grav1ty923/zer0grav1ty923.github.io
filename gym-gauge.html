@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>WV Gym Gauge</title>
 <meta name="description" content="The WV Gym Gauge, a doorframe people counter with a time-of-flight sensor, beam-breaks, a custom PCB and a live website. GEEN 1400 team project; Powell Jacob did most of the build.">
+<meta property="og:image" content="https://zer0grav1ty923.github.io/images/gym-gauge-case.jpg">
+<meta property="og:url" content="https://zer0grav1ty923.github.io/gym-gauge.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <meta property="og:title" content="WV Gym Gauge, a people counter for the Williams Village gym">
 <meta property="og:description" content="Time-of-flight sensor, beam-breaks, custom PCB, battery backup and a live occupancy website. GEEN 1400 final project by Powell Jacob.">
@@ -20,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">Powell Jacob</a>
     <nav aria-label="Main"><ul>
-      <li><a href="index.html">About</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
     </ul></nav>
@@ -32,22 +35,12 @@
     <div>
       <nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>WV Gym Gauge</span></nav>
       <h1>WV Gym Gauge</h1>
-      <p class="lead">A people counter that sits on top of the gym doorframe and keeps track of everyone walking in and out. It runs off a battery if the power goes out and posts the count to a website, so you can see how packed the gym is before leaving your dorm.</p>
-      <p class="meta"><span>GEEN 1400 final project</span><span>Fall 2026</span><span>Team project</span><span>I did most of the work</span></p>
+      <p class="lead">A people counter that sits on top of the doorframe of the Williams Village (WV) gym and keeps track of everyone walking in and out. It runs off a battery if the power goes out and posts the count to a website, so you can see how packed the gym is before leaving your dorm.</p>
+      <p class="meta"><span>GEEN 1400 final project</span><span>Fall 2026</span><span>Team of five, I did most of the work</span></p>
     </div>
-    <figure class="gauge">
-      <svg viewBox="0 0 300 200" role="img" aria-labelledby="gg-t">
-        <title id="gg-t">Occupancy gauge from quiet to busy, like the one on the Gym Gauge website</title>
-        <path class="z1" d="M 40 160 A 110 110 0 0 1 92.5 66.2"/>
-        <path class="z2" d="M 97.5 63.3 A 110 110 0 0 1 202.5 63.3"/>
-        <path class="z3" d="M 207.5 66.2 A 110 110 0 0 1 260 160"/>
-        <g transform="rotate(15 150 160)"><path class="needle" d="M150 76 L157 160 L143 160 Z"/></g>
-        <circle class="hub" cx="150" cy="160" r="12"/>
-        <text class="glabel gl-q" x="40" y="190" text-anchor="middle">Quiet</text>
-        <text class="glabel gl-t" x="150" y="14" text-anchor="middle">Typical</text>
-        <text class="glabel gl-b" x="260" y="190" text-anchor="middle">Busy</text>
-      </svg>
-      <figcaption>The website shows the live count next to how busy the gym usually is for that day and hour.</figcaption>
+    <figure class="figure hero-shot">
+      <div class="frame lined site-shot"><img src="images/gym-gauge-website.png" alt="The Gym Gauge website: a current count of 23 next to a bar comparing it with the average of 28" width="1600" height="1129"></div>
+      <figcaption>The Gym Gauge website shows the live count next to the average for that time.</figcaption>
     </figure>
   </section>
 
@@ -117,8 +110,9 @@
             <div><dt>Beam count</dt><dd data-count="beam">0</dd></div>
             <div class="official"><dt>Official</dt><dd data-count="official">0</dd></div>
           </dl>
+          <p class="tof-note" data-tof-note aria-live="polite">Waiting for someone to walk in.</p>
         </div>
-        <figcaption><span class="fig">Figure 3.</span>An illustration of the 8×8 depth grid looking down at the doorway. Warmer cells are closer to the sensor, so a person's head shows up as a warm spot moving through the beams.</figcaption>
+        <figcaption><span class="fig">Figure 3.</span>An illustration of the 8×8 depth grid looking down at the doorway. Warmer cells are closer to the sensor, so a person's head shows up as a warm spot. Both sensors catch the first person, the beams miss the second, and the official count follows the ToF.</figcaption>
         <!-- EDIT: replace [your note] with your own words, then delete "todo" from the class so it shows -->
         <aside class="mnote todo" style="right:-.5rem;top:-2.4rem;--r:-3deg">[your note]</aside>
       </figure>
@@ -130,6 +124,12 @@
       <div class="flow">
         <h2 id="did-h">What I did</h2>
         <p>The Gym Gauge was a team project, but I did the majority of the work, including everything listed here.</p>
+        <h3 class="side-h">Skills I used</h3>
+        <dl class="skills">
+          <dt>Hardware</dt><dd>Altium Designer, ESP32-S3, sensor wiring, battery backup</dd>
+          <dt>Software</dt><dd>C++ (Arduino), Firebase, HTML, CSS, JavaScript</dd>
+          <dt>Fabrication</dt><dd>3D printing in PLA, magnet mounts</dd>
+        </dl>
       </div>
       <dl class="did">
         <div><dt>Sensors and power</dt><dd>I picked the time-of-flight sensor, the beam-break pair, and the ESP32-S3. Backup power runs through an Adafruit PowerBoost 1000C so the count keeps going during an outage. The beams get 5&nbsp;V straight from the PowerBoost, and the ToF runs off the ESP32's own 3.3&nbsp;V pin.</dd></div>
@@ -143,53 +143,42 @@
   </section>
 
   <section class="wrap section tight rule-top" aria-labelledby="learn-h">
-    <div class="two">
+    <div class="doc">
+      <h2 id="learn-h">Problems along the way</h2>
       <div class="flow">
-        <h2 id="learn-h">Problems along the way</h2>
         <p><b>I fried my first board.</b> While I was probing voltages I shorted 5&nbsp;V to ground and killed my first ESP32-S3, so I kept testing the real sensors on an Arduino Uno until I had a new one. It taught me to be more delicate with the build and to make sure I know exactly what the consequences could be before I do something like that.</p>
         <p><b>Some features didn't make it.</b> The on/off switch came out because it wasn't necessary. The separate 3.3&nbsp;V regulator created more problems than it solved, so the ToF runs off the ESP32's own 3V3 pin instead. Battery monitoring went too, since there was no real way to use that data, and just knowing the battery level didn't do anything.</p>
         <p><b>I couldn't practice in the real doorway.</b> We tried to get permission to test it in the gym itself, but the Rec Center never got back to us. All my testing happened in my dorm room, and I presented in a different room, so I wrote the code to work in any location instead of tuning it to one spot.</p>
-      </div>
-      <div class="flow" style="padding-top:clamp(0rem,4vw,3.4rem)">
-        <h3 style="font-size:1.15rem">Skills I used</h3>
-        <dl class="skills">
-          <dt>Hardware</dt><dd>Altium Designer, ESP32-S3, sensor wiring, battery backup</dd>
-          <dt>Software</dt><dd>C++ (Arduino), Firebase, HTML, CSS, JavaScript</dd>
-          <dt>Fabrication</dt><dd>3D printing in PLA, magnet mounts</dd>
-        </dl>
       </div>
     </div>
   </section>
 
   <section class="wrap section rule-top" aria-labelledby="photos-h">
-    <h2 id="photos-h" style="margin-bottom:1.75rem">Photos and drawings</h2>
+    <h2 id="photos-h">Photos and drawings</h2>
+    <p class="gal-hint">Tap any drawing to open it full size.</p>
     <div class="gallery">
-      <figure class="figure wide">
-        <div class="frame poster ph" data-ph="Photo: images/gym-gauge-poster.jpg"><a class="zoom" href="images/gym-gauge-poster.jpg" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-poster.jpg" alt="The WV Gym Gauge expo poster" onerror="this.parentElement.classList.add('missing')"></a></div>
+      <figure class="figure">
+        <div class="frame photo lined ph" data-ph="Photo: images/gym-gauge-poster.jpg"><a class="zoom" href="images/gym-gauge-poster.jpg" target="_blank" rel="noopener" aria-label="Open the poster full size"><img src="images/gym-gauge-poster.jpg" alt="The WV Gym Gauge expo poster" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
         <figcaption><span class="fig">Figure 4.</span>Our expo poster.</figcaption>
       </figure>
       <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Screenshot: images/gym-gauge-pcb.png"><a class="zoom" href="images/gym-gauge-pcb.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-pcb.png" alt="Custom PCB layout in Altium Designer, with headers for the ESP32-S3, the sensor connectors and the PowerBoost" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
-        <figcaption><span class="fig">Figure 5.</span>The custom PCB layout in Altium.</figcaption>
+        <div class="frame photo lined ph" data-ph="Drawing: images/gym-gauge-flow.png"><a class="zoom" href="images/gym-gauge-flow.png" target="_blank" rel="noopener" aria-label="Open the flow chart full size"><img src="images/gym-gauge-flow.png" alt="Software flow chart for the Gym Gauge firmware: startup, the two sensor loops, and the check that sends the count to Firebase" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
+        <figcaption><span class="fig">Figure 5.</span>Software flow chart from the poster.</figcaption>
       </figure>
       <figure class="figure">
-        <div class="frame photo ph" data-ph="Photo: images/gym-gauge-board.jpg"><img src="images/gym-gauge-board.jpg" alt="The bare custom circuit board held up before soldering" onerror="this.parentElement.classList.add('missing')" style="object-position:50% 30%"></div>
-        <figcaption><span class="fig">Figure 6.</span>The same board in real life, before any parts were soldered on.</figcaption>
+        <div class="frame square ph" data-ph="Screenshot: images/gym-gauge-pcb.png"><a class="zoom" href="images/gym-gauge-pcb.png" target="_blank" rel="noopener" aria-label="Open the PCB layout full size"><img src="images/gym-gauge-pcb.png" alt="Custom PCB layout in Altium Designer, with headers for the ESP32-S3, the sensor connectors and the PowerBoost" onerror="this.parentElement.classList.add('missing')"></a></div>
+        <figcaption><span class="fig">Figure 6.</span>The custom PCB layout in Altium.</figcaption>
       </figure>
       <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Drawing: images/gym-gauge-flow.png"><a class="zoom" href="images/gym-gauge-flow.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-flow.png" alt="Software flow chart for the Gym Gauge firmware: startup, the two sensor loops, and the check that sends the count to Firebase" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
-        <figcaption><span class="fig">Figure 7.</span>Software flow chart from the poster.</figcaption>
-      </figure>
-      <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Screenshot: images/gym-gauge-website.png"><img src="images/gym-gauge-website.png" alt="The Gym Gauge website: a current count of 23 next to a bar comparing it with the average of 28" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></div>
-        <figcaption><span class="fig">Figure 8.</span>The Gym Gauge website, showing the live count next to the average for that time.</figcaption>
+        <div class="frame square ph" data-ph="Photo: images/gym-gauge-board.jpg"><img src="images/gym-gauge-board.jpg" alt="The bare custom circuit board held up before soldering" onerror="this.parentElement.classList.add('missing')" style="object-position:50% 15%"></div>
+        <figcaption><span class="fig">Figure 7.</span>The same board in real life, before any parts were soldered on.</figcaption>
       </figure>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap"><span>Powell Jacob, 2026</span><a href="projects.html">All projects</a></div>
+  <div class="wrap"><span>Powell Jacob, 2026</span><span>University of Colorado Boulder</span></div>
 </footer>
 </body>
 </html>

@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Team 3 Solar Oven</title>
-<meta name="description" content="Team 3's cardboard solar oven for GEEN 1400 at CU Boulder: how the design was chosen, how it was built for $22.18, and the 216 °F test result.">
+<title>Solar Oven</title>
+<meta name="description" content="The cardboard solar oven my team built for GEEN 1400 at CU Boulder: how the design was chosen, how it was built for $22.18, and the 216 °F test result.">
+<meta property="og:image" content="https://zer0grav1ty923.github.io/images/solar-oven.jpg">
+<meta property="og:url" content="https://zer0grav1ty923.github.io/solar-oven.html">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Team 3 Solar Oven, GEEN 1400">
+<meta property="og:title" content="Solar Oven, GEEN 1400">
 <meta property="og:description" content="Two nested cardboard boxes, packing-paper insulation and a glass lid. Peak temperature 216 °F for $22.18 in materials.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%231b2f57'/%3E%3Ccircle cx='32' cy='32' r='26.5' fill='none' stroke='%23b07d1f' stroke-width='3.5'/%3E%3Ctext x='32' y='40.5' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-weight='700' font-size='23' fill='%23ffffff'%3EPJ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,7 +23,7 @@
   <div class="wrap">
     <a class="brand" href="index.html">Powell Jacob</a>
     <nav aria-label="Main"><ul>
-      <li><a href="index.html">About</a></li>
+      <li><a href="index.html">Home</a></li>
       <li><a href="projects.html" aria-current="page">Projects</a></li>
       <li><a href="resume.html">Résumé</a></li>
     </ul></nav>
@@ -33,7 +36,8 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>Solar Oven</span></nav>
       <h1>Solar Oven</h1>
       <p class="lead">My team of five had to design and build an oven that could cook a meal for a family of four in Boulder using nothing but the sun.</p>
-      <p class="meta"><span>GEEN 1400 intro project</span><span>Fall 2026</span><span>Team 3</span><span>$22.18 in materials</span></p>
+      <p class="meta"><span>GEEN 1400 intro project</span><span>Fall 2026</span><span>Team of five</span><span>$22.18 in materials</span></p>
+      <p class="my-part"><b>My part:</b> choosing and getting our materials, the design, and building the oven itself.</p>
     </div>
     <figure class="gauge" data-temp data-from="73" data-to="216" data-max="300">
       <svg viewBox="0 0 300 200" role="img" aria-labelledby="so-t">
@@ -53,7 +57,7 @@
         <text class="glabel" x="40" y="190" text-anchor="middle">0&nbsp;°F</text>
         <text class="glabel" x="260" y="190" text-anchor="middle">300&nbsp;°F goal</text>
       </svg>
-      <figcaption>Reached after 37 min 23 s of steady sun, and still climbing when the clouds came back.</figcaption>
+      <figcaption>Reached after 37 min 23 s of steady sun, and still climbing when the test ended.</figcaption>
     </figure>
   </section>
 
@@ -134,11 +138,12 @@
       </figure>
       <div class="flow">
         <h2 id="built-h">What we built</h2>
-        <p>We cut a smaller box to fit the glass pane exactly and set it inside a bigger box, with packing paper stuffed between the two. Foil lines the inside. The glass sits in caulk that we molded over plastic wrap, so it seals tight but still lifts off when you need to get food in or out.</p>
+        <p>We cut a smaller box to fit the glass pane exactly and set it inside a bigger box. The glass sits in caulk that we molded over plastic wrap, so it seals tight but still lifts off when you need to get food in or out.</p>
         <dl class="spec">
-          <div><dt>Start</dt><dd>73&nbsp;°F</dd></div>
-          <div><dt>Peak</dt><dd><span class="circled">216&nbsp;°F</span> after 37 min 23 s of steady sun</dd></div>
-          <div><dt>Result</dt><dd>Still climbing when clouds ended the test</dd></div>
+          <div><dt>Frame</dt><dd>Two cardboard boxes, one inside the other</dd></div>
+          <div><dt>Insulation</dt><dd>Packing paper stuffed between the boxes</dd></div>
+          <div><dt>Lid</dt><dd>Glass pane sealed with caulk</dd></div>
+          <div><dt>Reflectors</dt><dd>Foil on the inside and on the flaps</dd></div>
           <div><dt>Cost</dt><dd>$22.18 for glass, caulk, packing paper and foil</dd></div>
         </dl>
       </div>
@@ -146,23 +151,26 @@
   </section>
 
   <section class="wrap section" aria-labelledby="test-h">
-    <h2 id="test-h" style="margin-bottom:1.75rem">Testing</h2>
+    <div class="doc test-intro">
+      <h2 id="test-h">Testing</h2>
+      <p>We tracked the inside of the oven with a probe thermometer. It started at 73&nbsp;°F and reached 216&nbsp;°F after 37 minutes and 23 seconds of steady sun. It was still climbing when the clouds rolled in and ended the test.</p>
+    </div>
     <div class="gallery">
       <figure class="figure">
-        <div class="frame photo lined ph" data-ph="Graph: images/solar-oven-graph.png"><a class="zoom" href="images/solar-oven-graph.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/solar-oven-graph.png" alt="Line graph of probe temperature over time, rising from 73 degrees F at the start to 216 degrees F at about 37 minutes" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain;padding:.75rem"></a></div>
-        <figcaption><span class="fig">Figure 3.</span>Probe temperature over the whole test, from 73&nbsp;°F up to 216&nbsp;°F.</figcaption>
+        <div class="frame photo graph ph" data-ph="Graph: images/solar-oven-graph.png"><a class="zoom" href="images/solar-oven-graph.png" target="_blank" rel="noopener" aria-label="Open the graph full size"><img src="images/solar-oven-graph.png" alt="Line graph of probe temperature over time, rising from 73 degrees F at the start to 216 degrees F at about 37 minutes" onerror="this.parentElement.classList.add('missing')" style="object-fit:contain"></a></div>
+        <figcaption><span class="fig">Figure 3.</span>Probe temperature (°F) over the whole run, in minutes.</figcaption>
       </figure>
       <figure class="figure">
         <div class="frame photo ph" data-ph="Photo: images/solar-oven-probe.jpg"><img src="images/solar-oven-probe.jpg" alt="A thermometer receiver reading 216 degrees F held in front of the solar oven outside on campus" onerror="this.parentElement.classList.add('missing')" style="object-position:50% 62%"></div>
-        <figcaption><span class="fig">Figure 4.</span>The probe reading 216&nbsp;°F, our peak.</figcaption>
+        <figcaption><span class="fig">Figure 4.</span>The probe receiver at the end of the run, with the oven behind it.</figcaption>
       </figure>
     </div>
   </section>
 
   <section class="wrap section" aria-labelledby="next-h">
-    <div class="two">
+    <div class="doc">
+      <h2 id="next-h">What we'd change</h2>
       <div class="flow">
-        <h2 id="next-h">What we'd change</h2>
         <p>A week of clouds and rain cut our testing short, so we never found the oven's top temperature.</p>
         <ul class="plain">
           <li>Test longer in full sun to see where the temperature levels off.</li>
@@ -171,16 +179,12 @@
           <li>Rebuild the frame out of wood so it's sturdier and looks better.</li>
         </ul>
       </div>
-      <div class="flow">
-        <h2>My part</h2>
-        <p>I worked on choosing and getting our materials, on the design, and on building the oven itself.</p>
-      </div>
     </div>
   </section>
 </main>
 
 <footer class="site-foot">
-  <div class="wrap"><span>Powell Jacob, 2026</span><a href="projects.html">All projects</a></div>
+  <div class="wrap"><span>Powell Jacob, 2026</span><span>University of Colorado Boulder</span></div>
 </footer>
 </body>
 </html>
