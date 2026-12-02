@@ -332,6 +332,9 @@ ul.plain li::marker { color: var(--accent); }
 .contact .wrap { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.25rem clamp(2rem, 5vw, 4rem); align-items: end; }
 .contact .email { font: 600 clamp(1.25rem, 2.6vw, 1.7rem)/1.3 var(--font-head); color: #ffffff; overflow-wrap: anywhere; text-decoration-color: var(--gold); text-underline-offset: 6px; }
 .contact .email:hover { color: #ffffff; text-decoration-thickness: 3px; }
+.contact-links { display: flex; flex-direction: column; gap: .5rem; min-width: 0; }
+.contact .gh { font: 500 1.05rem/1.4 var(--font-head); letter-spacing: .02em; color: #c9d3e6; text-decoration-color: rgba(201, 211, 230, .5); text-underline-offset: 4px; }
+.contact .gh:hover { color: #ffffff; }
 
 /* ---------- résumé ---------- */
 .cv-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem 2rem; flex-wrap: wrap; padding-block: clamp(2.5rem, 6vw, 4rem) 1.5rem; border-bottom: 2px solid var(--ink); }
@@ -442,3 +445,22 @@ ul.plain li::marker { color: var(--accent); }
   .repo-btn { width: 2.3rem; height: 2.3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .repo-track { scroll-behavior: auto; } .repo-progress i { transition: none; } }
+
+/* ---------- home name block ---------- */
+.namecard { display: inline-flex; flex-direction: column; max-width: 100%; }
+.namecard h1 { max-width: none; font-weight: 600; font-size: clamp(2.8rem, 5.4vw, 4.1rem); line-height: 1; letter-spacing: -.005em; }
+.namecard-sub { margin: 1rem 0 0; padding-top: .9rem; border-top: 2px solid var(--ink); display: flex; flex-wrap: wrap; align-items: center;
+  font: 500 clamp(1.1rem, 1.6vw, 1.3rem)/1.35 var(--font-head); letter-spacing: .01em; color: var(--ink); }
+.namecard-sub span + span { margin-left: .8rem; padding-left: .8rem; border-left: 1px solid var(--ink); }
+.namecard + .lead { margin-top: 1.8rem; }
+@media (max-width: 560px) {
+  .namecard { display: flex; }
+  .namecard-sub { flex-direction: column; align-items: flex-start; }
+  .namecard-sub span + span { margin-left: 0; padding-left: 0; border-left: 0; }
+}
+.see-work { display: inline-flex; align-items: center; gap: .5rem; margin-top: 1.6rem; padding: .75rem 1.25rem; border-radius: 6px;
+  background: var(--ink); color: #ffffff; font: 600 1.1rem/1.2 var(--font-head); letter-spacing: .01em; text-decoration: none; transition: background .15s; }
+.see-work span { transition: transform .15s; }
+.see-work:hover { background: var(--navy-2); color: #ffffff; }
+.see-work:hover span { transform: translateX(3px); }
+.see-work:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
