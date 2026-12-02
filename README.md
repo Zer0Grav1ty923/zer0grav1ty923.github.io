@@ -1,6 +1,6 @@
 # Powell Jacob – Engineering Portfolio
 
-Personal engineering portfolio for GEEN 1400 at CU Boulder.
+Personal engineering portfolio:
 Live site: https://zer0grav1ty923.github.io
 
 ## Pages
