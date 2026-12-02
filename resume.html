@@ -35,7 +35,10 @@
       <h1>Powell Jacob</h1>
       <p>Mechanical engineering student and NROTC midshipman, CU Boulder</p>
     </div>
-    <a href="mailto:powell.jacob@colorado.edu">powell.jacob@colorado.edu</a>
+    <div class="cv-contact">
+      <a href="mailto:powell.jacob@colorado.edu">powell.jacob@colorado.edu</a>
+      <a class="cv-pdf" href="Powell-Jacob-Resume.pdf" download>Download résumé (PDF)</a>
+    </div>
   </header>
 
   <section class="cv-sec">
@@ -52,29 +55,31 @@
       <div class="cv-item">
         <div class="cv-top"><strong>Sam Barlow High School</strong><span class="cv-when">Sep 2022 – Jun 2026</span></div>
         <span class="cv-where">Gresham, OR</span>
-        <ul><li>Valedictorian</li><li>National Honor Society</li></ul>
+        <ul><li>Valedictorian; National Honor Society</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="cv-sec">
+  <section class="cv-sec print-only">
     <h2>Engineering projects</h2>
     <div class="cv-list">
       <div class="cv-item">
         <div class="cv-top"><strong><a href="gym-gauge.html">WV Gym Gauge</a></strong><span class="cv-when">Fall 2026</span></div>
-        <span class="cv-where">GEEN 1400 final project, team of five, primary builder</span>
+        <span class="cv-where">GEEN 1400 final project, team of five, primary hardware and software developer</span>
         <ul>
-          <li>Designed and built a doorframe people counter that pairs an 8×8 time-of-flight sensor with infrared beam-breaks on an ESP32-S3.</li>
-          <li>Laid out a custom PCB in Altium Designer, with battery backup through an Adafruit PowerBoost 1000C.</li>
-          <li>Wrote firmware that cross-checks both sensors and fails over automatically, and built a Firebase-backed website showing live occupancy against the usual crowd.</li>
+          <li>Designed a doorframe people counter that pairs an 8×8 time-of-flight sensor with infrared beam-breaks on an ESP32-S3.</li>
+          <li>Designed a custom PCB in Altium Designer integrating the ESP32-S3, sensor interfaces, and battery backup circuitry.</li>
+          <li>Wrote firmware that cross-checks both sensors and fails over automatically, and built a Firebase-backed website showing live occupancy.</li>
+          <li>Modeled and 3D printed the electronics housing and sensor mounts.</li>
         </ul>
       </div>
       <div class="cv-item">
         <div class="cv-top"><strong><a href="solar-oven.html">Solar Oven</a></strong><span class="cv-when">Fall 2026</span></div>
         <span class="cv-where">GEEN 1400 intro project, team of five</span>
         <ul>
-          <li>Chose an insulated box design with a weighted decision matrix and built it for $22.18; it reached 216&nbsp;°F on sunlight alone.</li>
-          <li>Worked on material selection and sourcing, design, and fabrication.</li>
+          <li>Selected an insulated box design with a weighted decision matrix; built it for $22.18.</li>
+          <li>Reached 216&nbsp;°F of a 300&nbsp;°F target on sunlight alone before weather ended testing.</li>
+          <li>Handled material selection and procurement, design, and fabrication.</li>
         </ul>
       </div>
     </div>
@@ -92,9 +97,9 @@
       </div>
       <div class="cv-item">
         <div class="cv-top"><strong>Lifeguard and Head Lifeguard</strong><span class="cv-when">Jan 2024 – present</span></div>
-        <span class="cv-where">Gresham-Barlow School District, Gresham, OR (summers)</span>
+        <span class="cv-where">Gresham-Barlow SD, Gresham, OR (summers)</span>
         <ul>
-          <li>Led and trained junior lifeguards on the emergency action plan.</li>
+          <li>Trained and supervised junior lifeguards in emergency response and the emergency action plan.</li>
           <li>Provided first aid and rescues, and maintained pool equipment and water chemistry.</li>
         </ul>
       </div>
@@ -117,7 +122,7 @@
         <div class="cv-top"><strong>Sam Barlow High School Swimming</strong><span class="cv-when">2022 – 2026</span></div>
         <ul>
           <li>Co-captain, 2024–25 and 2025–26; varsity; first-team all-conference.</li>
-          <li>District champion in the 200 and 500 freestyle, 2024–25 and 2025–26; state championship qualifier.</li>
+          <li>District champion, 200 and 500 freestyle, 2024–25 and 2025–26; state qualifier.</li>
         </ul>
       </div>
       <div class="cv-item">
@@ -134,9 +139,8 @@
   <section class="cv-sec" style="border-bottom:0">
     <h2>Skills</h2>
     <dl class="skills">
-      <dt>Hardware</dt><dd>Altium Designer, ESP32 and Arduino, sensor wiring</dd>
-      <dt>Software</dt><dd>C++, Firebase, HTML, CSS, JavaScript</dd>
-      <dt>Fabrication</dt><dd>3D printing</dd>
+      <dt>Design and fabrication</dt><dd>CAD modeling, 3D printing</dd>
+      <dt>Learning</dt><dd>Altium Designer, ESP32 and Arduino, C++, HTML, CSS, JavaScript, Firebase</dd>
       <dt>Certification</dt><dd>American Red Cross Lifeguarding and CPR, expires May 2027</dd>
     </dl>
   </section>

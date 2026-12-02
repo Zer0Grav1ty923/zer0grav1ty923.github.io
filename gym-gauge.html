@@ -36,7 +36,7 @@
       <nav class="crumb" aria-label="Breadcrumb"><a href="projects.html">Projects</a><span aria-hidden="true">/</span><span>WV Gym Gauge</span></nav>
       <h1>WV Gym Gauge</h1>
       <p class="lead">A people counter that sits on top of the doorframe of the Williams Village (WV) gym and keeps track of everyone walking in and out. It runs off a battery if the power goes out and posts the count to a website, so you can see how packed the gym is before leaving your dorm.</p>
-      <p class="meta"><span>GEEN 1400 final project</span><span>Fall 2026</span><span>Team of five, I did most of the work</span></p>
+      <p class="meta"><span>GEEN 1400 final project</span><span>Fall 2026</span><span>Primary hardware and software developer</span></p>
     </div>
     <figure class="figure hero-shot">
       <div class="frame lined site-shot"><img src="images/gym-gauge-website.png" alt="The Gym Gauge website: a current count of 23 next to a bar comparing it with the average of 28" width="1600" height="1129"></div>
@@ -51,8 +51,8 @@
         <p>Most of my team works out at the Williams Village gym, and we were constantly annoyed by walking over, finding it full, and wasting our time. There was no way to know how crowded it was without going there and looking, so that's what we decided to fix.</p>
         <p>The goal was something that counts people through one door, keeps an accurate running total, and puts that number online where anyone can check it on their phone.</p>
         <dl class="spec">
-          <div><dt>Users</dt><dd>Students who use the Williams Village gym. Nobody at the Rec Center asked for it; this was built purely for students.</dd></div>
-          <div><dt>Constraints</dt><dd>No damage to the doorframe, keeps counting through a power outage, and works in a different room from the one it was tested in</dd></div>
+          <div><dt>Users</dt><dd>Students who use the Williams Village gym</dd></div>
+          <div><dt>Constraints</dt><dd>No damage to the doorframe, keeps counting through a power outage, and adapts to different doorways and environments instead of being tuned to one spot</dd></div>
         </dl>
       </div>
     </div>
@@ -66,13 +66,11 @@
       <figure class="figure">
         <div class="frame photo ph" style="aspect-ratio:4/5" data-ph="Photo: images/gym-gauge-case.jpg"><img src="images/gym-gauge-case.jpg" alt="The open Gym Gauge case with the ESP32-S3, the custom board and the PowerBoost inside, sensor cables plugged in on the right" onerror="this.parentElement.classList.add('missing')" style="object-position:50% 52%"></div>
         <figcaption><span class="fig">Figure 1.</span>Inside the case. The ESP32-S3 plugs into the custom board next to the PowerBoost, and the sensor cables plug in on the right.</figcaption>
-        <!-- EDIT: replace [your note] with your own words, then delete "todo" from the class so it shows -->
-        <aside class="mnote todo" style="right:-.75rem;bottom:3.4rem;--r:-4deg"><svg class="arrow ul" viewBox="0 0 60 50" aria-hidden="true"><path d="M56 6 C 40 8, 22 18, 8 40"/><path d="M8 40 L 7 28 M8 40 L 18 34"/></svg>[your note]</aside>
       </figure>
       <dl class="parts">
-        <div><dt>8×8 time-of-flight sensor</dt><dd>Sits at the top of the doorframe looking straight down. It measures a grid of 64 distances instead of one, which is how it can tell which way someone is walking.</dd></div>
-        <div><dt>Beam-break pair</dt><dd>Two infrared beams set 6 inches apart. Whichever one breaks first gives the direction, and the pair keeps its own separate count as a backup.</dd></div>
-        <div><dt>ESP32-S3 on a custom PCB</dt><dd>Runs both counts at the same time. The ToF count is the official one, and if the ToF stops responding the beams take over.</dd></div>
+        <div><dt>8×8 time-of-flight sensor</dt><dd>Sits at the top of the doorframe looking straight down. It measures a grid of 64 distances, which is how it can tell which way someone is walking.</dd></div>
+        <div><dt>Beam-break pair</dt><dd>Two infrared beams set 6 inches apart. Whichever one breaks first gives the direction.</dd></div>
+        <div><dt>ESP32-S3 on a custom PCB</dt><dd>Runs both counts at the same time and keeps them separate: a ToF count, a beam count, and the official count that goes to the website. The official count follows the ToF, and if the ToF stops responding the beams take over.</dd></div>
         <div><dt>Firebase and the website</dt><dd>The ESP32 sends the count over Wi&#8209;Fi to Firebase, and my navy-and-white Gym Gauge site shows it next to how busy the gym usually is at that hour.</dd></div>
       </dl>
     </div>
@@ -80,8 +78,6 @@
     <figure class="figure">
       <div class="frame lined wiring ph" data-ph="Drawing: images/gym-gauge-wiring.png"><a class="zoom" href="images/gym-gauge-wiring.png" target="_blank" rel="noopener" aria-label="Open full size"><img src="images/gym-gauge-wiring.png" alt="Wiring diagram: wall power and the LiPo battery feed the PowerBoost 1000C, which powers the ESP32-S3 and both beam-break sensors; the ToF sensor runs off the ESP32's 3V3 pin over I2C" onerror="this.parentElement.classList.add('missing')"></a></div>
       <figcaption><span class="fig">Figure 2.</span>Wiring diagram. The beam-breaks take 5&nbsp;V straight from the PowerBoost, and the ToF runs off the ESP32's 3V3 pin. Tap to open it full size.</figcaption>
-      <!-- EDIT: replace [your note] with your own words, then delete "todo" from the class so it shows -->
-      <aside class="mnote todo" style="left:57%;top:26%;--r:3deg">[your note]</aside>
     </figure>
   </section>
 
@@ -98,8 +94,8 @@
       </div>
       <figure class="figure">
         <div class="tof" data-tof>
-          <div class="tof-head"><b>What the sensor sees</b><span data-tof-hint>Scroll to walk two people in</span></div>
-          <div class="tof-stage" aria-hidden="true">
+          <div class="tof-head"><b>What the sensor sees</b><span data-tof-hint>Scroll the page, or scroll and drag on the grid</span></div>
+          <div class="tof-stage" aria-hidden="true" title="Scroll or drag to move the people">
             <div class="tof-grid"></div>
             <div class="tof-door"><span>doorway</span></div>
             <div class="tof-beam" style="top:calc(43.75% - 1.5px)"><span>beam A</span></div>
@@ -111,10 +107,9 @@
             <div class="official"><dt>Official</dt><dd data-count="official">0</dd></div>
           </dl>
           <p class="tof-note" data-tof-note aria-live="polite">Waiting for someone to walk in.</p>
+          <label class="tof-scrub"><span>Step through it</span><input type="range" min="0" max="999" value="0" data-tof-scrub aria-label="Step through the two people walking in"></label>
         </div>
         <figcaption><span class="fig">Figure 3.</span>An illustration of the 8×8 depth grid looking down at the doorway. Warmer cells are closer to the sensor, so a person's head shows up as a warm spot. Both sensors catch the first person, the beams miss the second, and the official count follows the ToF.</figcaption>
-        <!-- EDIT: replace [your note] with your own words, then delete "todo" from the class so it shows -->
-        <aside class="mnote todo" style="right:-.5rem;top:-2.4rem;--r:-3deg">[your note]</aside>
       </figure>
     </div>
   </section>
@@ -123,20 +118,20 @@
     <div class="doc">
       <div class="flow">
         <h2 id="did-h">What I did</h2>
-        <p>The Gym Gauge was a team project, but I did the majority of the work, including everything listed here.</p>
+        <p>The Gym Gauge was a team project. I was the primary hardware and software developer and did all of the work listed here.</p>
         <h3 class="side-h">Skills I used</h3>
         <dl class="skills">
           <dt>Hardware</dt><dd>Altium Designer, ESP32-S3, sensor wiring, battery backup</dd>
           <dt>Software</dt><dd>C++ (Arduino), Firebase, HTML, CSS, JavaScript</dd>
-          <dt>Fabrication</dt><dd>3D printing in PLA, magnet mounts</dd>
+          <dt>Fabrication</dt><dd>3D printing, magnet mounts</dd>
         </dl>
       </div>
       <dl class="did">
-        <div><dt>Sensors and power</dt><dd>I picked the time-of-flight sensor, the beam-break pair, and the ESP32-S3. Backup power runs through an Adafruit PowerBoost 1000C so the count keeps going during an outage. The beams get 5&nbsp;V straight from the PowerBoost, and the ToF runs off the ESP32's own 3.3&nbsp;V pin.</dd></div>
-        <div><dt>Circuit board</dt><dd>I was new to Altium Designer, so I taught myself enough of it to lay out a custom PCB. The board only carries what the system needs: the ESP32, both sensors, and power.</dd></div>
-        <div><dt>Firmware</dt><dd>I wrote the counting logic, the 3-second cross-check between the sensors, and the automatic failover to the beams.</dd></div>
-        <div><dt>Website</dt><dd>I set up the Firebase backend and built the Gym Gauge site, which shows the live count next to the usual crowd for that day and hour.</dd></div>
-        <div><dt>Mounts and case</dt><dd>I designed and printed magnet mounts that hold the beams exactly 6 inches apart, plus a PLA case that rests on the lip of the doorframe.</dd></div>
+        <div><dt>Sensors and power</dt><dd>I picked a DFRobot SEN0628 for the main count, an 8×8 time-of-flight sensor built around an ST VL53L7CX with its own RP2040 on board. The backup is a pair of 5&nbsp;V infrared break-beam switches with a 4&nbsp;m range and a 0.5&nbsp;ms response, and everything runs on an ESP32-S3 dev board. Wall power comes in over USB through an Adafruit PowerBoost 1000C, which charges a 3.7&nbsp;V, 10,050&nbsp;mAh lithium-ion pack and load-shares, so the count keeps going if the wall power drops. The beams take the PowerBoost's 5.2&nbsp;V output directly, and the ToF runs off the ESP32's own 3.3&nbsp;V pin over I2C (SDA on GPIO8, SCL on GPIO9), with the beam signals on GPIO4 and GPIO5.</dd></div>
+        <div><dt>Circuit board</dt><dd>I was new to Altium Designer, so I taught myself enough of it to lay out a custom two-layer PCB. One side is a ground plane with the traces carved out of it, and the other side is a 5&nbsp;V plane. I kept the board to what the system needs: headers for the ESP32-S3 and the PowerBoost, and connectors for both beam-breaks and the ToF. The photo repository below shows it going from the mill to finished.</dd></div>
+        <div><dt>Firmware</dt><dd>I wrote the counting logic in C++ with the Arduino framework. The ESP32 keeps three counts (ToF, beams, and official), reads direction from where a person shows up in the 8×8 grid and from which beam breaks first, and gives the ToF about 3 seconds to confirm any crossing that only the beams caught. If the ToF stops responding, the official count fails over to the beams without a reset.</dd></div>
+        <div><dt>Website</dt><dd>I set up the Firebase backend that the ESP32 writes the official count to over Wi&#8209;Fi, and built the Gym Gauge site in HTML, CSS, and JavaScript. It shows the live count next to an average that changes with the day of the week and the time of day.</dd></div>
+        <div><dt>Mounts and case</dt><dd>I modeled and 3D printed magnet mounts that hold the beams exactly 6 inches apart, a magnet mount for the ToF at the top of the doorframe, and a case for the board and battery that rests on the lip of the doorframe. Everything attaches with magnets, so nothing damages the frame.</dd></div>
         <div><dt>Testing and poster</dt><dd>I tested everything in my dorm room first, then made the presentation poster, the block diagram, and the software flow chart.</dd></div>
       </dl>
     </div>
@@ -144,12 +139,28 @@
 
   <section class="wrap section tight rule-top" aria-labelledby="learn-h">
     <div class="doc">
-      <h2 id="learn-h">Problems along the way</h2>
+      <h2 id="learn-h">Challenges and iteration</h2>
       <div class="flow">
-        <p><b>I fried my first board.</b> While I was probing voltages I shorted 5&nbsp;V to ground and killed my first ESP32-S3, so I kept testing the real sensors on an Arduino Uno until I had a new one. It taught me to be more delicate with the build and to make sure I know exactly what the consequences could be before I do something like that.</p>
-        <p><b>Some features didn't make it.</b> The on/off switch came out because it wasn't necessary. The separate 3.3&nbsp;V regulator created more problems than it solved, so the ToF runs off the ESP32's own 3V3 pin instead. Battery monitoring went too, since there was no real way to use that data, and just knowing the battery level didn't do anything.</p>
-        <p><b>I couldn't practice in the real doorway.</b> We tried to get permission to test it in the gym itself, but the Rec Center never got back to us. All my testing happened in my dorm room, and I presented in a different room, so I wrote the code to work in any location instead of tuning it to one spot.</p>
+        <p><b>A short circuit cost me a board.</b> While probing voltages on the first prototype, I shorted 5&nbsp;V to ground and destroyed the ESP32-S3. I moved sensor testing to an Arduino Uno so the work could keep going until a replacement arrived. Since then I'm much more deliberate with the build, and before I probe or power anything I make sure I know exactly what could happen.</p>
+        <p><b>Cutting features that didn't earn their place.</b> The on/off switch came out because it wasn't necessary. The separate 3.3&nbsp;V regulator created more problems than it solved, so the ToF runs off the ESP32's own 3V3 pin instead. Battery monitoring went too, since there was no real way to use that data, and just knowing the battery level didn't do anything.</p>
+        <p><b>What was and wasn't tested.</b> All bench and functional testing happened in my dorm room, and the final demo was in a different room at the expo. We asked the Rec Center for permission to test in the gym, but never heard back, so the Gym Gauge has not been installed or tested in the gym itself. Because of that, I wrote the code to work in any doorway instead of tuning it to one spot.</p>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap section rule-top" aria-labelledby="docs-h">
+    <div class="doc">
+      <div class="flow">
+        <h2 id="docs-h">Datasheets</h2>
+        <p>The reference docs we worked from for each part. Each one opens as a PDF.</p>
+      </div>
+      <dl class="did docs">
+        <div><dt>Time-of-flight sensor</dt><dd><a href="docs/sen0628-tof-schematic.pdf" target="_blank" rel="noopener">DFRobot SEN0628 schematic</a><span>8×8 matrix ToF, ST VL53L7CX with an RP2040</span></dd></div>
+        <div><dt>Beam-break pair</dt><dd><a href="docs/ir-break-beam-datasheet.pdf" target="_blank" rel="noopener">5&nbsp;V IR break-beam switch datasheet</a><span>4&nbsp;m range, 0.5&nbsp;ms response, 830&nbsp;nm</span></dd></div>
+        <div><dt>Microcontroller</dt><dd><a href="docs/esp32-s3-datasheet.pdf" target="_blank" rel="noopener">Espressif ESP32-S3 datasheet</a><span>Dual-core Xtensa LX7, 2.4&nbsp;GHz Wi&#8209;Fi and Bluetooth LE</span></dd></div>
+        <div><dt>Power</dt><dd><a href="docs/powerboost-1000c-guide.pdf" target="_blank" rel="noopener">Adafruit PowerBoost 1000C guide</a><span>Load-sharing charger and 5.2&nbsp;V boost converter</span></dd></div>
+        <div><dt>Battery</dt><dd><a href="docs/battery-10050mah-spec.pdf" target="_blank" rel="noopener">3.7&nbsp;V 10,050&nbsp;mAh Li-ion spec sheet</a><span>Charges to 4.2&nbsp;V</span></dd></div>
+      </dl>
     </div>
   </section>
 

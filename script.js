@@ -153,15 +153,28 @@
       render(0.3);
       if (note) note.textContent = "Person 1 walking through both beams.";
       var hint = root.querySelector("[data-tof-hint]");
-      if (hint) hint.textContent = "Still frame";
+      if (hint) hint.textContent = "Use the slider to step through it";
+      var sl = root.querySelector("[data-tof-scrub]");
+      if (sl) { sl.value = "300"; sl.addEventListener("input", function () { render(+sl.value / 1000); }); }
       return;
     }
 
+    /* the page scroll drives the walk, but visitors can take over: scroll or drag on the grid, or use the slider */
+    var stage = root.querySelector(".tof-stage");
+    var slider = root.querySelector("[data-tof-scrub]");
+    var cur = 0, manual = false;
+    function set(p) {
+      cur = Math.max(0, Math.min(0.999, p));
+      render(cur);
+      if (slider) slider.value = String(Math.round(cur * 1000));
+    }
     var ticking = false;
     function update() {
       ticking = false;
       var rect = root.getBoundingClientRect();
       var vh = window.innerHeight || document.documentElement.clientHeight;
+      if (rect.bottom < 0 || rect.top > vh) manual = false;   /* hand control back once it leaves the screen */
+      if (manual) return;
       var top = 72;                                   /* just under the sticky header */
       var start = vh - rect.height * 0.92;            /* nearly all of the card is on screen */
       var end = Math.max(top, (vh - rect.height) * 0.3);
@@ -172,12 +185,41 @@
         p = (vh - rect.top) / (vh + rect.height);     /* card taller than the screen: use the whole pass */
         p = (p - 0.18) / 0.64;
       }
-      render(Math.max(0, Math.min(0.999, p)));
+      set(p);
     }
     window.addEventListener("scroll", function () {
       if (!ticking) { ticking = true; requestAnimationFrame(update); }
     }, { passive: true });
     window.addEventListener("resize", update);
+
+    /* wheel or trackpad over the grid scrubs the walk; at either end the page scrolls normally again */
+    stage.addEventListener("wheel", function (e) {
+      var d = e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? 400 : 1);
+      if ((d < 0 && cur <= 0) || (d > 0 && cur >= 0.999)) return;
+      e.preventDefault();
+      manual = true;
+      set(cur + d / 900);
+    }, { passive: false });
+
+    /* mouse drag on the grid: drag down to walk people in, up to walk them back out */
+    var drag = null;
+    stage.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
+      drag = { y: e.clientY, p: cur };
+      stage.setPointerCapture(e.pointerId);
+      stage.classList.add("dragging");
+      manual = true;
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      set(drag.p + (e.clientY - drag.y) / (stage.offsetHeight * 1.6));
+    });
+    function endDrag() { drag = null; stage.classList.remove("dragging"); }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+
+    if (slider) slider.addEventListener("input", function () { manual = true; set(+slider.value / 1000); });
     update();
   }
 })();
